@@ -13,7 +13,7 @@
 export const CHANNEL_BENCHMARKS = {
   name: 'Soul Signs',
   handle: '@kidstoon',
-  subscribers: 149327,
+  subscribers: 149574,
   lifetimeViews: 21450000,
   averageRpm: 33.64,
   averageCpm: 58.00,
@@ -74,27 +74,27 @@ export const RAW_VIDEOS = [
     durationSecs: 1500,
     avgViewDuration: '12:51',
     avgViewDurationSecs: 771,
-    views: 249478,
+    views: 253478,
     ctr: 8.9,
-    rpm: 428.7090,
+    rpm: 42.5472,
     cpm: 58.65,
     publishDate: '2026-08-07',
     thumbnail: '/thumbnails/soulmate_enter_life.png',
     category: 'Entertainment',
-    watchTimeHrs: 51160,
-    revenue: 106953.47,
-    revenueFormatted: '₹1,06,953.47',
-    watchTimeHrsFormatted: '51.16K hrs',
-    subscribersGained: 38423,
+    watchTimeHrs: 51870,
+    revenue: 10784.78,
+    revenueFormatted: '₹10,784.78',
+    watchTimeHrsFormatted: '51.87K hrs',
+    subscribersGained: 38489,
     subscribersLost: 0,
-    netSubscribers: 38423,
-    subscribersNet: 38423,
-    viewsFormatted: '249.5K',
-    subscribersNetFormatted: '+38.4K',
-    subscribersGainedFormatted: '+38.4K',
-    realtimeViews48h: 294,
+    netSubscribers: 38489,
+    subscribersNet: 38489,
+    viewsFormatted: '253.5K',
+    subscribersNetFormatted: '+38.5K',
+    subscribersGainedFormatted: '+38.5K',
+    realtimeViews48h: 327,
     realtimeViews60m: 18,
-    topContentViews: 294,
+    topContentViews: 327,
     realtimeTrafficSources: {
       browse: 55,
       search: 18,
@@ -507,7 +507,7 @@ export function generateDailyTimeSeries(daysCount = 365, anchorDate = '2026-09-1
   return dailyData;
 }
 
-export const DAILY_SERIES = generateDailyTimeSeries(365, '2026-11-27');
+export const DAILY_SERIES = generateDailyTimeSeries(365, '2026-12-04');
 
 /**
  * Filter daily metrics based on date range boundaries
