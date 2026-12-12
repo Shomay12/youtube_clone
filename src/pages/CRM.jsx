@@ -371,9 +371,9 @@ export default function CRM() {
 
   // Date Range Draft State
   const [dateDraft, setDateDraft] = useState({
-    anchorDate: simulationAnchorDate || '2026-12-04',
-    startDate: customStartDate || '2026-11-07',
-    endDate: customEndDate || '2026-12-04',
+    anchorDate: simulationAnchorDate || '2026-12-09',
+    startDate: customStartDate || '2026-11-12',
+    endDate: customEndDate || '2026-12-09',
     preset: selectedDateRange || 'last28'
   });
 
@@ -2011,14 +2011,14 @@ export default function CRM() {
                 className="crm-btn crm-btn-cancel"
                 onClick={() => {
                   setDateDraft({
-                    anchorDate: '2026-12-04',
-                    startDate: '2026-11-07',
-                    endDate: '2026-12-04',
+                    anchorDate: '2026-12-09',
+                    startDate: '2026-11-12',
+                    endDate: '2026-12-09',
                     preset: 'last28'
                   });
                 }}
               >
-                🔄 Reset to Nov 7 – Dec 4, 2026
+                🔄 Reset to Nov 12 – Dec 9, 2026
               </button>
             </div>
           </div>

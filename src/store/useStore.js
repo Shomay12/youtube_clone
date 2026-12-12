@@ -113,9 +113,9 @@ export function distributeWithRealtimeEnd(weights, totalViews, targetEndViews, i
   return result;
 }
 
-const INITIAL_ANCHOR_DATE = '2026-12-04';
+const INITIAL_ANCHOR_DATE = '2026-12-09';
 const INITIAL_REALTIME = generateRealtimeDataset(INITIAL_ANCHOR_DATE);
-const INITIAL_LAST28_DAILY = filterDailyMetricsByRange(DAILY_SERIES, '2026-11-07', '2026-12-04');
+const INITIAL_LAST28_DAILY = filterDailyMetricsByRange(DAILY_SERIES, '2026-11-12', '2026-12-09');
 const INITIAL_AGG = aggregateMetrics(INITIAL_LAST28_DAILY);
 
 // Baseline lifetime totals from the original simulation data
@@ -126,22 +126,22 @@ const EMPTY_STATE = {
   hasCrmOverrides: true,
   channelInfo: {
     ...CHANNEL_BENCHMARKS,
-    subscribers: 149574,
-    subscribersFormatted: '1,49,574',
+    subscribers: 150347,
+    subscribersFormatted: '1,50,347',
     lifetimeViewsFormatted: '21.5M',
     totalUploads: PROCESSED_VIDEOS.length,
     hasExplicitChannelMetrics: true,
-    viewsLast28Days: 4120000,
-    viewsLast28DaysFormatted: '4.12M',
-    watchTimeLast28Days: 92210,
-    watchTimeLast28DaysFormatted: '92.21K hrs',
-    subscribersGainedLast28Days: 48670,
-    subscribersGainedLast28DaysFormatted: '+48.67K',
-    revenueLast28Days: 1938482.34,
-    revenueLast28DaysFormatted: '₹19,38,482.34',
-    totalRevenueFormatted: '₹19,38,482.34',
-    realtimeSubscribers: 149574,
-    realtimeViews48h: 36258,
+    viewsLast28Days: 4310000,
+    viewsLast28DaysFormatted: '4.31M',
+    watchTimeLast28Days: 93400,
+    watchTimeLast28DaysFormatted: '93.4K hrs',
+    subscribersGainedLast28Days: 42310,
+    subscribersGainedLast28DaysFormatted: '+42.31K',
+    revenueLast28Days: 1821578.52,
+    revenueLast28DaysFormatted: '₹18,21,578.52',
+    totalRevenueFormatted: '₹18,21,578.52',
+    realtimeSubscribers: 150347,
+    realtimeViews48h: 32459,
     realtimeViews60m: 2055,
     currency: 'INR'
   },
@@ -283,10 +283,10 @@ export const useStore = create(
       databaseError: null,
 
       // Date filtering state
-      simulationAnchorDate: '2026-12-04',
+      simulationAnchorDate: '2026-12-09',
       selectedDateRange: 'last28',
-      customStartDate: '2026-11-07',
-      customEndDate: '2026-12-04',
+      customStartDate: '2026-11-12',
+      customEndDate: '2026-12-09',
       realtimeDataset: INITIAL_REALTIME,
 
       ...EMPTY_STATE,
@@ -1242,30 +1242,31 @@ export const useStore = create(
       }
     }),
     {
-      name: 'yt-studio-analytics-v44',
+      name: 'yt-studio-analytics-v45',
       storage: createJSONStorage(() => (typeof window !== 'undefined' && window.localStorage ? window.localStorage : { getItem: () => null, setItem: () => { }, removeItem: () => { } })),
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.hasCrmOverrides = true;
           state.selectedDateRange = 'last28';
-          state.simulationAnchorDate = '2026-12-04';
-          state.customStartDate = '2026-11-07';
-          state.customEndDate = '2026-12-04';
+          state.simulationAnchorDate = '2026-12-09';
+          state.customStartDate = '2026-11-12';
+          state.customEndDate = '2026-12-09';
           if (state.channelInfo) {
-            state.channelInfo.viewsLast28Days = 4120000;
-            state.channelInfo.viewsLast28DaysFormatted = '4.12M';
-            state.channelInfo.watchTimeLast28Days = 92210;
-            state.channelInfo.watchTimeLast28DaysFormatted = '92.21K hrs';
-            state.channelInfo.subscribersGainedLast28Days = 48670;
-            state.channelInfo.subscribersGainedLast28DaysFormatted = '+48.67K';
-            state.channelInfo.revenueLast28Days = 1938482.34;
-            state.channelInfo.revenueLast28DaysFormatted = '₹19,38,482.34';
-            state.channelInfo.totalRevenue = 1938482.34;
-            state.channelInfo.totalRevenueFormatted = '₹19,38,482.34';
-            state.channelInfo.subscribers = 149574;
-            state.channelInfo.subscribersFormatted = '1,49,574';
-            state.channelInfo.realtimeSubscribers = 149574;
-            state.channelInfo.realtimeViews48h = 36258;
+            state.channelInfo.avatar = '/channel-avatar.png';
+            state.channelInfo.viewsLast28Days = 4310000;
+            state.channelInfo.viewsLast28DaysFormatted = '4.31M';
+            state.channelInfo.watchTimeLast28Days = 93400;
+            state.channelInfo.watchTimeLast28DaysFormatted = '93.4K hrs';
+            state.channelInfo.subscribersGainedLast28Days = 42310;
+            state.channelInfo.subscribersGainedLast28DaysFormatted = '+42.31K';
+            state.channelInfo.revenueLast28Days = 1821578.52;
+            state.channelInfo.revenueLast28DaysFormatted = '₹18,21,578.52';
+            state.channelInfo.totalRevenue = 1821578.52;
+            state.channelInfo.totalRevenueFormatted = '₹18,21,578.52';
+            state.channelInfo.subscribers = 150347;
+            state.channelInfo.subscribersFormatted = '1,50,347';
+            state.channelInfo.realtimeSubscribers = 150347;
+            state.channelInfo.realtimeViews48h = 32459;
             state.channelInfo.currency = 'INR';
             state.channelInfo.hasExplicitChannelMetrics = true;
           }
@@ -1297,14 +1298,14 @@ export const useStore = create(
                       ? '2026-07-21'
                       : (TITLE_TO_SCHEDULE_DATE[title] || TITLE_TO_SCHEDULE_DATE[v.title] || VIDEO_ID_TO_DATE[v.id] || VIDEO_PUBLISH_SCHEDULE[idx] || '2026-07-21'))));
               const pubDate = isVid1 ? '2026-08-07' : (isVid2 ? '2026-08-03' : (isVid3 ? '2026-07-28' : (isVid4 ? '2026-07-21' : (v.publishDate || v.date || scheduledDate))));
-              const views = isVid1 ? 253478 : (isVid4 ? 246809 : (Number(v.views) || 0));
-              const watchTimeHrs = isVid1 ? 51870 : (isVid4 ? 52830 : (Number(v.watchTimeHrs) || 0));
-              const subsGained = isVid1 ? 38489 : (isVid4 ? 4015 : Number(v.subscribersGained !== undefined ? v.subscribersGained : (v.subscribers || 0)));
-              const netSubs = isVid1 ? 38489 : (isVid4 ? 4015 : Number(v.netSubscribers !== undefined ? v.netSubscribers : subsGained));
-              const revenue = isVid1 ? 10784.78 : (isVid4 ? 105482.56 : (Number(v.revenue) || 0));
+              const views = isVid1 ? 243572 : (isVid4 ? 246809 : (Number(v.views) || 0));
+              const watchTimeHrs = isVid1 ? 51730 : (isVid4 ? 52830 : (Number(v.watchTimeHrs) || 0));
+              const subsGained = isVid1 ? 3784 : (isVid4 ? 4015 : Number(v.subscribersGained !== undefined ? v.subscribersGained : (v.subscribers || 0)));
+              const netSubs = isVid1 ? 3784 : (isVid4 ? 4015 : Number(v.netSubscribers !== undefined ? v.netSubscribers : subsGained));
+              const revenue = isVid1 ? 106247.31 : (isVid4 ? 105482.56 : (Number(v.revenue) || 0));
               const realtimeViews48h = isVid1 ? 327 : (isVid2 ? 245 : (isVid3 ? 186 : (isVid4 ? 185 : (Number(v.realtimeViews48h) || 0))));
               const topContentViews = isVid1 ? 327 : (isVid2 ? 245 : (isVid3 ? 186 : (isVid4 ? 185 : (v.topContentViews || Math.round(views * 0.0055)))));
-              const rpm = isVid1 ? 42.5472 : (isVid4 ? 427.3853 : (Number(v.rpm) || 33.64));
+              const rpm = isVid1 ? 436.2049 : (isVid4 ? 427.3853 : (Number(v.rpm) || 33.64));
               const duration = (isVid1 || isVid4) ? '25:00' : (v.duration || '10:00');
               const durationSecs = (isVid1 || isVid4) ? 1500 : (v.durationSecs || 600);
               const avgViewDuration = (isVid1 || isVid4) ? '12:51' : (v.avgViewDuration || '3:00');
@@ -1351,11 +1352,11 @@ export const useStore = create(
                 publishDate: pubDate,
                 date: pubDate,
                 sortOrder: isVid1 ? 1 : (isVid2 ? 2 : (isVid3 ? 3 : (isVid4 ? 4 : (v.sortOrder !== undefined ? v.sortOrder : idx + 1)))),
-                revenueFormatted: isVid1 ? '₹10,784.78' : ((isVid4 ? '₹1,05,482.56' : formatINR(v.revenueFormatted || revenue))),
-                subscribersNetFormatted: isVid1 ? '+38.5K' : ((isVid4 ? '+4.0K' : fmtS(netSubs))),
-                subscribersGainedFormatted: isVid1 ? '+38.5K' : ((isVid4 ? '+4.0K' : fmtS(subsGained))),
-                viewsFormatted: isVid1 ? '253.5K' : ((isVid4 ? '246.8K' : fmtV(views))),
-                watchTimeHrsFormatted: isVid1 ? '51.87K hrs' : ((isVid4 ? '52.83K hrs' : fmtW(watchTimeHrs))),
+                revenueFormatted: isVid1 ? '₹1,06,247.31' : ((isVid4 ? '₹1,05,482.56' : formatINR(v.revenueFormatted || revenue))),
+                subscribersNetFormatted: isVid1 ? '+3.8K' : ((isVid4 ? '+4.0K' : fmtS(netSubs))),
+                subscribersGainedFormatted: isVid1 ? '+3.8K' : ((isVid4 ? '+4.0K' : fmtS(subsGained))),
+                viewsFormatted: isVid1 ? '243.6K' : ((isVid4 ? '246.8K' : fmtV(views))),
+                watchTimeHrsFormatted: isVid1 ? '51.73K hrs' : ((isVid4 ? '52.83K hrs' : fmtW(watchTimeHrs))),
                 realtimeTrafficSources: isVid1 ? { browse: 55, search: 18, channel: 14.2, other: 9.2, external: 3.6 } : (v.realtimeTrafficSources || null)
               };
             });
