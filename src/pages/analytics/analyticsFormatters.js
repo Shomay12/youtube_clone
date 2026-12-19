@@ -9,8 +9,8 @@ export function formatCompactINR(val) {
   if (abs < 1000) return `${sign}${formatINR(abs)}`;
   if (abs < 100000) return `${sign}₹${(abs / 1000).toFixed(1)}K`;
   if (abs < 10000000) {
-    const lakhs = abs / 100000;
-    return `${sign}₹${lakhs >= 10 ? lakhs.toFixed(1) : lakhs.toFixed(2)}L`;
+    const lakhs = Math.floor((abs / 100000) * 100 + 1e-9) / 100;
+    return `${sign}₹${lakhs.toFixed(2)}L`;
   }
   const cr = abs / 10000000;
   return `${sign}₹${cr >= 10 ? cr.toFixed(1) : cr.toFixed(2)}Cr`;

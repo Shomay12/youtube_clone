@@ -137,9 +137,9 @@ const EMPTY_STATE = {
     watchTimeLast28DaysFormatted: '93.5K hrs',
     subscribersGainedLast28Days: 42720,
     subscribersGainedLast28DaysFormatted: '+42.72K',
-    revenueLast28Days: 1803397.24,
-    revenueLast28DaysFormatted: '₹18,03,397.24',
-    totalRevenueFormatted: '₹18,03,397.24',
+    revenueLast28Days: 1812987,
+    revenueLast28DaysFormatted: '₹18,12,987.00',
+    totalRevenueFormatted: '₹18,12,987.00',
     realtimeSubscribers: 152736,
     realtimeViews48h: 31473,
     realtimeViews60m: 2055,
@@ -1242,7 +1242,7 @@ export const useStore = create(
       }
     }),
     {
-      name: 'yt-studio-analytics-v46',
+      name: 'yt-studio-analytics-v47',
       storage: createJSONStorage(() => (typeof window !== 'undefined' && window.localStorage ? window.localStorage : { getItem: () => null, setItem: () => { }, removeItem: () => { } })),
       onRehydrateStorage: () => (state) => {
         if (state) {
@@ -1259,10 +1259,10 @@ export const useStore = create(
             state.channelInfo.watchTimeLast28DaysFormatted = '93.5K hrs';
             state.channelInfo.subscribersGainedLast28Days = 42720;
             state.channelInfo.subscribersGainedLast28DaysFormatted = '+42.72K';
-            state.channelInfo.revenueLast28Days = 1803397.24;
-            state.channelInfo.revenueLast28DaysFormatted = '₹18,03,397.24';
-            state.channelInfo.totalRevenue = 1803397.24;
-            state.channelInfo.totalRevenueFormatted = '₹18,03,397.24';
+            state.channelInfo.revenueLast28Days = 1812987;
+            state.channelInfo.revenueLast28DaysFormatted = '₹18,12,987.00';
+            state.channelInfo.totalRevenue = 1812987;
+            state.channelInfo.totalRevenueFormatted = '₹18,12,987.00';
             state.channelInfo.subscribers = 152736;
             state.channelInfo.subscribersFormatted = '1,52,736';
             state.channelInfo.realtimeSubscribers = 152736;
